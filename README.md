@@ -1,6 +1,18 @@
 # R3-curation-pilot
 
-Assembly curation pilot for 20 HPRC R3 samples, comparing three assembly strategies: raw verkko assemblies, TTT-patched (panpatch v1), and reference-patched (panpatch v2-ref). 18 of the 20 samples have panpatch assemblies; HG00272 and HG00329 have R3 raw only.
+Assembly curation pilot for 20 HPRC R3 samples. The goal is to test and develop the curation workflow for the [R3 assembly strategy](https://human-pangenomics.github.io/hpp_production_workflows/), which produces Verkko v2.3.2 hybrid assemblies (HiFi + ONT UL + Hi-C) and then applies patching steps to resolve remaining gaps and tangles.
+
+The three assembly types in this pilot correspond to successive stages of the R3 curation pipeline:
+
+| Assembly type | Pipeline stage | Description |
+|---|---|---|
+| `r3_raw` | Post-Verkko | Raw Verkko v2.3.2 hybrid assemblies (HiFi + ONT UL + Hi-C phasing) |
+| `panpatch_ttt` | Post-TTT | TTT-patched: gaps filled by traversing Verkko graph tangles using read alignments |
+| `panpatch_v2ref` | Post-panpatch | Reference-patched: remaining unresolved regions replaced using the pangenome reference graph as the patch source |
+
+QC is run after each stage to track how curation affects assembly quality and completeness. 18 of the 20 samples have panpatch assemblies; HG00272 and HG00329 have r3_raw only.
+
+This repository also serves as the central location for any new data or tools developed as part of the curation effort — additional QC outputs, curation scripts, and updated assemblies will be deposited here as the workflow matures.
 
 ## Samples
 
